@@ -4,7 +4,8 @@ public class ConstantsData {
 
 
     //APIS
-    public static final String SERVER_ADDRESS="http://10.25.130.215:8000";
+//    public static final String SERVER_ADDRESS="http://127.0.0.1:9000";
+    public static final String SERVER_ADDRESS ="https://furnigoadmin.onrender.com";
     public static final String SERVER_ADDRESS_IMG = SERVER_ADDRESS + "/images/";
     public static final String REGISTER_METHOD="/api_register";
     public static final String LOGIN_METHOD=SERVER_ADDRESS+"/api_login";

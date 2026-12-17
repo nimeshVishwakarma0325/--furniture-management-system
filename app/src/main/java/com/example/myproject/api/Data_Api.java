@@ -6,6 +6,7 @@ import android.util.Log;
 import android.view.PixelCopy;
 import android.widget.Toast;
 
+import com.android.volley.DefaultRetryPolicy;
 import com.android.volley.Request;
 import com.android.volley.RequestQueue;
 import com.android.volley.toolbox.StringRequest;
@@ -41,7 +42,15 @@ public class Data_Api {
                     Toast.makeText(context, "SERVER ERROR: "+error,Toast.LENGTH_SHORT).show();
                 }
         );
-        queue.add(request);
+//        queue.add(request);
+        int timeoutMs = 20000; // 20 seconds
+        request.setRetryPolicy(new DefaultRetryPolicy(
+                timeoutMs,
+                DefaultRetryPolicy.DEFAULT_MAX_RETRIES, // Default is 1 retry
+                DefaultRetryPolicy.DEFAULT_BACKOFF_MULT));
+
+// 3. Add to queue
+        Volley.newRequestQueue(context).add(request);
     }
 
 }

@@ -1,0 +1,8 @@
+FurniGoAdmin/
+build/
+app/build/
+.gradle/
+vendor/
+node_modules/
+*.apk
+*.aab
